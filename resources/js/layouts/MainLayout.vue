@@ -30,6 +30,13 @@
                     >
                         Контакты
                     </RouterLink>
+                    <RouterLink
+                        :to="{ name: 'cart' }"
+                        class="rounded-md px-2.5 py-1.5 text-sm text-stone-600 no-underline transition hover:bg-stone-200/60 hover:text-stone-900"
+                        active-class="bg-stone-200/70 font-medium text-stone-900"
+                    >
+                        Корзина ({{ cart.totalCount.value }})
+                    </RouterLink>
                 </nav>
             </div>
         </header>
@@ -46,6 +53,9 @@
 
 <script setup>
 import { RouterLink } from 'vue-router';
+import { useCartStore } from '../stores/cartStore';
+
+const cart = useCartStore();
 
 defineProps({
     brand: {
